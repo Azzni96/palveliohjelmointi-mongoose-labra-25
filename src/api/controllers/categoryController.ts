@@ -55,6 +55,7 @@ const getCategory = async (
     next(new CustomError((error as Error).message, 500));
   }
 };
+
 const putCategory = async (
   req: Request<{id: string}, {}, Category>,
   res: Response<DBMessageResponse>,
@@ -64,21 +65,23 @@ const putCategory = async (
     const updatedCategory = await categoryModel.findByIdAndUpdate(
       req.params.id,
       req.body,
-      {new:true}
+      {new: true},
     );
+
     if (!updatedCategory) {
       next(new CustomError('Category not found', 404));
       return;
     }
+
     res.json({
       message: 'Category updated',
       data: updatedCategory,
     });
-
   } catch (error) {
     next(new CustomError((error as Error).message, 500));
   }
 };
+
 const deleteCategory = async (
   req: Request<{id: string}>,
   res: Response<DBMessageResponse>,
@@ -88,6 +91,7 @@ const deleteCategory = async (
     const deletedCategory = await categoryModel.findByIdAndDelete(
       req.params.id,
     );
+
     if (!deletedCategory) {
       next(new CustomError('Category not found', 404));
       return;
@@ -101,10 +105,4 @@ const deleteCategory = async (
   }
 };
 
-export {
-  postCategory,
-  getCategories,
-  getCategory,
-  putCategory,
-  deleteCategory,
-};
+export {postCategory, getCategories, getCategory, putCategory, deleteCategory};

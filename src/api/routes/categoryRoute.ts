@@ -1,5 +1,11 @@
-import express, {Request, Response} from 'express';
-import { deleteCategory, getCategories, getCategory, postCategory, putCategory } from '../controllers/categoryController';
+import express from 'express';
+import {
+  deleteCategory,
+  getCategories,
+  getCategory,
+  postCategory,
+  putCategory,
+} from '../controllers/categoryController';
 
 const router = express.Router();
 
